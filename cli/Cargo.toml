@@ -21,3 +21,6 @@ pretty-error-debug.workspace = true
 tempfile.workspace = true
 thiserror.workspace = true
 zipsign-api.workspace = true
+
+[lints]
+workspace = true
