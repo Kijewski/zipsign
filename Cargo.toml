@@ -7,12 +7,13 @@ default-members = ["api", "cli"]
 base64 = { version = "0.23.1", default-features = false, features = ["std"] }
 clap = { version = "4.4.0", features = ["derive"] }
 ed25519-dalek = { version = "3.0.0", features = ["digest"] }
-getrandom = { version = "0.4", features = ["std"] }
+getrandom = { version = "0.4.0", features = ["std"] }
 normalize-path = "0.2.0"
+pem = "4.0.0"
 pretty-error-debug = "0.3.0"
 tempfile = "3.0.0"
 thiserror = "2.0.8"
-zip = { version = "9.1", default-features = false }
+zip = { version = "9.1.0", default-features = false }
 
 [workspace.dependencies.zipsign-api]
 version = "0.3.0"
