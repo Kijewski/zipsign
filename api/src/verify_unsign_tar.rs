@@ -114,9 +114,11 @@ where
         return Err(TarReadSignaturesError::MagicHeader);
     }
 
-    let signature_count = data[MAGIC_HEADER.len()..][..size_of::<SignatureCountLeInt>()]
-        .try_into()
-        .unwrap();
+    let Ok(signature_count) =
+        data[MAGIC_HEADER.len()..][..size_of::<SignatureCountLeInt>()].try_into()
+    else {
+        unreachable!("size_of::<u16>() should be 2");
+    };
     let signature_count = SignatureCountLeInt::from_le_bytes(signature_count) as usize;
     if signature_count == 0 {
         return Err(TarReadSignaturesError::Empty);

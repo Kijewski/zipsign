@@ -55,8 +55,11 @@ where
     copy_zip(input, output).map_err(Error::Copy)?;
 
     // gather signature
+    let Ok(signature_bytes) = signature_bytes.try_into() else {
+        unreachable!("BUF_LIMIT should fit into u64");
+    };
     let _ = output
-        .seek(SeekFrom::Start(signature_bytes.try_into().unwrap()))
+        .seek(SeekFrom::Start(signature_bytes))
         .map_err(Error::OutputSeek)?;
     let prehashed_message = Prehash::calculate(output).map_err(Error::OutputRead)?;
     let buf = gather_signature_data(keys, &prehashed_message, context).map_err(Error::Sign)?;
