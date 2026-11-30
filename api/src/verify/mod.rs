@@ -137,7 +137,9 @@ where
         return Err(SignaturesError::MagicHeader.into());
     }
 
-    let signature_count = header[MAGIC_HEADER.len()..].try_into().unwrap();
+    let Ok(signature_count) = header[MAGIC_HEADER.len()..].try_into() else {
+        unreachable!("14 + 2 should equate to 16");
+    };
     let signature_count = SignatureCountLeInt::from_le_bytes(signature_count) as usize;
     if signature_count == 0 {
         return Err(SignaturesError::Empty.into());

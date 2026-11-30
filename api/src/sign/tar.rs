@@ -66,7 +66,9 @@ where
     // write signature
     let start = output.stream_position().map_err(Error::OutputSeek)?;
     let mut start_buf = [0u8; 16];
-    write!(&mut start_buf[..], "{start:016x}").unwrap();
+    if write!(&mut start_buf[..], "{start:016x}").is_err() {
+        unreachable!("Should be able to write onto the stack.");
+    }
 
     let mut tail = Vec::with_capacity(GZIP_EXTRA + buf.len());
     tail.extend(GZIP_START);

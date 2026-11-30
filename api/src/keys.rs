@@ -74,6 +74,7 @@ fn decode_key(
 }
 
 #[cfg(test)]
+#[allow(clippy::expect_used)] // only for tests
 mod tests {
     use ed25519_dalek::SecretKey;
 
